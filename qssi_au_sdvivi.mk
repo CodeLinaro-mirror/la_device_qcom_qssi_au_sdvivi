@@ -6,7 +6,7 @@ PRODUCT_BROKEN_SUBOPTIMAL_ORDER_OF_SYSTEM_SERVER_JARS := true
 include device/google/sdv/sdv_ivi_base/sdv_ivi_base.mk
 include device/google/sdv/sdv_ivi_base/sdv_samples_ivi_services.mk
 include device/google/sdv/sdv_base/sdv_sample_ethernet_setup.mk
-include device/google/sdv/sdv_base/sepolicy/samples/device_sepolicy.mk
+include device/google/sdv/sdv_ivi_base/sepolicy/samples/device_sepolicy.mk
 include device/qcom/qssi_au/qssi_au.mk
 
 TARGET_BOARD_DERIVATIVE_SUFFIX := _sdvivi
@@ -27,7 +27,10 @@ TARGET_FS_CONFIG_GEN += \
                     device/qcom/qssi_au/config.fs \
 
 PRODUCT_PACKAGES += DriverUIPrebuilt
-PRODUCT_COPY_FILES += device/google/sdv/sdv_ivi_cf/ethernet/ethernet.sdv_ivi_cf.rc:$(TARGET_COPY_OUT_PRODUCT)/etc/init/ethernet.sdv_ivi_cf.rc
+
+PRODUCT_COPY_FILES += device/qcom/qssi_au_sdvivi/ethernet/ethernet.qcom_sdvivi.sh:$(TARGET_COPY_OUT_PRODUCT)/bin/ethernet/ethernet.qcom_sdvivi.sh \
+                      device/qcom/qssi_au_sdvivi/ethernet/ethernet.qcom_sdvivi.rc:$(TARGET_COPY_OUT_PRODUCT)/etc/init/ethernet.qcom_sdvivi.rc
+
 PRODUCT_PACKAGES += passwd
 
 ifneq ($(TARGET_BUILD_VARIANT),user)
