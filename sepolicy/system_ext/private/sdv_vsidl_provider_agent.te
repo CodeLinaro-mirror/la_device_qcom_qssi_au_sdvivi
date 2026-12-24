@@ -1,0 +1,6 @@
+# Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+# SPDX-License-Identifier: BSD-3-Clause-Clear
+
+# sdv_empty_vsidl reads cpu.cfs_quota_us / cpu.cfs_period_us from the cgroup
+# filesystem to determine available CPU bandwidth at startup.
+allow sdv_vsidl_provider_agent cgroup:file r_file_perms;
